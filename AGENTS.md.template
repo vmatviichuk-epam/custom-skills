@@ -1,0 +1,615 @@
+# AGENTS.md
+
+This file provides guidance to Claude Code/Copilot/Cursor etc. when working with code in this repository.
+
+## Project Overview
+
+# this is my custom template for init. -- this text should be always preserved
+
+**[Replace with 2-3 sentence description of the project]**
+- What the project does
+- Primary use case or domain
+- Key capabilities or features
+- Where to access the application (URLs, ports, etc.)
+
+## Build & Run Commands
+
+### Building the Application
+
+```bash
+# [Add build command from project root]
+[e.g., ./mvnw clean install, npm run build, cargo build, etc.]
+
+# [Add command to run main application]
+[e.g., cd app-dir && ./mvnw spring-boot:run, npm start, cargo run, etc.]
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+[e.g., ./mvnw test, npm test, pytest, cargo test]
+
+# Run tests for specific module/package
+[e.g., cd module && npm test]
+
+# Run a single test class/file
+[e.g., ./mvnw test -Dtest=TestClassName, npm test -- TestFile.test.js]
+
+# Run a specific test method/case
+[e.g., ./mvnw test -Dtest=TestClass#testMethod, pytest tests/test_file.py::test_function]
+```
+
+### Docker
+
+```bash
+# [If project uses Docker, add relevant commands]
+# Run main application
+docker run -p [PORT]:[PORT] [image-name]:[tag]
+
+# [Add other Docker services if applicable]
+```
+
+### Package Manager Notes
+
+**[Document which package manager/build tool is used]**
+- [e.g., Maven Wrapper: use ./mvnw instead of mvn]
+- [e.g., npm vs yarn vs pnpm]
+- [e.g., Poetry for Python dependency management]
+
+## Architecture
+
+### [Project Structure Type]
+
+**[Describe the high-level project organization]**
+- [e.g., Multi-module Maven, Monorepo, Microservices, Layered architecture]
+- [Explain separation of concerns]
+
+**[Module/Package 1]**: [Description and responsibilities]
+- Key subdirectories or packages
+- What it contains
+
+**[Module/Package 2]**: [Description and responsibilities]
+- Key subdirectories or packages
+- What it contains
+
+**[Module/Package N]**: [Description and responsibilities]
+- Key subdirectories or packages
+- What it contains
+
+### Dependency Flow
+
+```
+[Create a simple ASCII diagram showing dependencies]
+[Example:]
+main-app
+  ├── depends on: core-lib
+  ├── depends on: data-models
+  └── depends on: api-client
+
+core-lib
+  └── depends on: data-models
+```
+
+### Key Packages/Directories
+
+**[Package/Directory 1]** (`[full.package.path or /directory/path]`):
+- [Bullet point describing what lives here]
+- [Bullet point describing responsibilities]
+- [Link to key example file if applicable]
+
+**[Package/Directory 2]** (`[full.package.path or /directory/path]`):
+- [Bullet point describing what lives here]
+- [Bullet point describing responsibilities]
+- [Link to key example file if applicable]
+
+**[Package/Directory N]** (`[full.package.path or /directory/path]`):
+- [Bullet point describing what lives here]
+- [Bullet point describing responsibilities]
+- [Link to key example file if applicable]
+
+### API Versioning (if applicable)
+
+**[Document API versioning strategy]**
+- [e.g., URL-based: /api/v1/, /api/v2/]
+- [e.g., Header-based: Accept: application/vnd.api.v2+json]
+- [e.g., No versioning strategy]
+
+### Data Access Pattern / Application Layers
+
+**[Describe the architectural layers and their responsibilities]**
+
+[Example for layered architecture:]
+1. **[Layer 1]** ([description]) in `[path/]`
+2. **[Layer 2]** ([description]) in `[path/]`
+3. **[Layer 3]** ([description]) in `[path/]`
+4. **[Layer 4]** ([description]) in `[path/]`
+5. **[Layer 5]** ([description]) in `[path/]`
+6. **[Layer 6]** ([description]) in `[path/]`
+
+### Technology Stack
+
+**Core Framework/Language:**
+- **[Framework]** [version] with [key dependencies]
+- **[Language]** [version] ([compatibility notes if applicable])
+
+**Data Layer:**
+- **[ORM/Query Tool]** [description]
+- **[Database]** ([default/testing]) or **[Database]** ([production])
+- **[Migration Tool]** [description and current state]
+
+**Mapping/Transformation:**
+- **[Mapper library or pattern]** [description]
+- **[Alternative pattern if applicable]** [description]
+
+**API/Documentation:**
+- **[API doc tool]** [e.g., Swagger, OpenAPI, etc.]
+
+**Authentication/Security:**
+- **[Auth mechanism]** [e.g., JWT, OAuth2, etc.] ([version/library])
+- **[Validation library]** [description]
+- **[Security library]** [description]
+
+**Business Logic:**
+- **[Rules engine/framework]** [description]
+
+**Caching:**
+- **[Caching solution]** [description]
+
+**Additional Integrations:**
+- **[Search engine]** [optional/required]
+- **[Message queue]** [optional/required]
+- **[Other notable libraries]**
+
+### External Integrations
+
+**[Integration Category 1]** (in `[module/package]`):
+- [Provider A] ([status: included/optional])
+- [Provider B] ([status: included/optional])
+
+**[Integration Category 2]**:
+- [Provider A]
+- [Provider B]
+
+**[Integration Category N]**:
+- [Provider A]
+
+## Configuration
+
+**[List key configuration details]**
+- **Default Database**: [database type and location]
+- **Default Schema**: [schema name if applicable]
+- **Server Port**: [port number]
+- **Database Migrations**: [tool and location of migration files]
+- **[Other key config]**: [details]
+
+**Key configuration files:**
+- `[path/to/config1]`: [Description]
+- `[path/to/config2]`: [Description]  
+- `[path/to/config3]`: [Description]
+- `[path/to/configN]`: [Description]
+
+**Configuration notes:**
+- [e.g., "To switch to MySQL, uncomment the MySQL dependency in pom.xml"]
+- [e.g., "Environment variables override application.properties"]
+- [e.g., "Use .env.local for local development overrides"]
+
+## Testing Strategy
+
+**[Document testing approach and organization]**
+
+Tests are located in `[path/to/tests/]`:
+- [Testing framework]: `[e.g., JUnit, Jest, pytest, etc.]`
+- [Test type]: `[e.g., Unit, Integration, E2E]`
+- [Test organization]: [how tests are categorized]
+
+**Base classes/utilities:**
+- [Base test class name]: [Link to file] provides:
+  - `[method1()]`: [Description]
+  - `[method2()]`: [Description]
+  - [Other utilities]
+
+**Testing patterns:**
+- [Pattern 1: e.g., "Tests use @SpringBootTest with RANDOM_PORT"]
+- [Pattern 2: e.g., "Mock external services with test doubles"]
+- [Pattern 3: e.g., "Use factory methods for test data creation"]
+
+**When adding new features:**
+[Describe expected testing approach for new code]
+
+## Security
+
+**[Document security implementation]**
+- [Auth framework]: [Description and configuration location]
+- [Auth provider/mechanism]: [Link to implementation file]
+- [Password/credential validation]: [Library and implementation file]
+- [XSS/CSRF protection]: [Library and approach]
+- [Authorization]: [e.g., Role-based access control, policies]
+- [Security configuration location]: `[path/to/security/config/]`
+
+## Common Development Workflows
+
+### [Workflow 1: e.g., "Adding a new API endpoint"]
+
+1. [Step 1 with location]: [e.g., "Create/update entity in `models/`"]
+2. [Step 2 with location]: [e.g., "Create/update repository in `repositories/`"]
+3. [Step 3 with location]: [e.g., "Create/update service in `services/`"]
+4. [Step 4 with location]: [e.g., "Create request/response DTOs in `dto/`"]
+5. [Step 5 with pattern details]:
+   - [Sub-step or pattern detail]
+   - [Example file link if applicable]
+6. [Step 6 with location]
+7. [Step N with location]
+
+**Important notes:**
+- [Special considerations or common pitfalls]
+- [Links to example implementations]
+
+### [Workflow 2: e.g., "Adding a new database migration"]
+
+1. [Step 1]
+2. [Step 2]
+3. [Step N]
+
+### [Workflow N: e.g., "Implementing a new integration"]
+
+1. [Step 1]
+2. [Step 2]
+3. [Step N]
+
+## Documentation Management
+
+### Documentation Location
+
+Component documentation is stored in the `docs/` folder. This includes:
+- API specifications
+- Architecture diagrams
+- Component guides
+- Integration instructions
+- Deployment procedures
+
+### Documentation Update Process
+
+When updating documentation:
+
+1. **Create Draft Version**: Save updated documentation with `.draft.md` suffix (e.g., `component-guide.draft.md`)
+
+2. **Highlight Changes - Minimal Approach**:
+   - **ONLY highlight the specific changed blocks** with green background
+   - Keep unchanged content as-is (no highlighting)
+   - Minimize the amount of highlighted text to only what actually changed
+
+   ```markdown
+   Existing unchanged paragraph stays normal.
+
+   <div style="background-color: #d4edda; padding: 10px; border-radius: 5px;">
+
+   This specific paragraph was updated or added.
+
+   </div>
+
+   Another unchanged paragraph stays normal.
+   ```
+
+3. **Diagram Updates and Creation - CRITICAL REQUIREMENT**:
+
+   **When to Update or Create Diagrams:**
+   - **ALWAYS update existing diagrams** when adding new functionality that interacts with existing components
+   - **ALWAYS create new diagrams** when introducing entirely new functionality or flows that don't fit existing diagrams
+   - Update diagrams BEFORE updating text documentation to ensure visual and textual consistency
+   - Every new feature should have visual representation in at least one diagram
+
+   **Types of Diagrams to Consider:**
+   - **Architecture Diagrams** (`graph TD`): For component relationships and system structure
+   - **Sequence Diagrams** (`sequenceDiagram`): For interaction flows and API calls
+   - **Flow Diagrams** (`flowchart`): For business logic and decision flows
+   - **Entity Relationship Diagrams** (`erDiagram`): For database schema changes
+   - **State Diagrams** (`stateDiagram-v2`): For state transitions and lifecycle
+
+   **Updating Existing Diagrams:**
+   - Keep the entire diagram visible for context
+   - **Apply green styling ONLY to changed/new elements** within the diagram
+   - Users must always see what changed in diagrams
+   - Use Mermaid's `classDef` to highlight updated nodes, edges, or sections
+   - **VITAL: Always validate Mermaid syntax before saving**:
+     - Check for proper node definitions
+     - Verify all arrows and connections are valid
+     - Ensure class definitions are correctly applied
+     - Test that the diagram renders without errors
+     - Mermaid syntax errors will break the documentation
+
+   **Highlighting Different Diagram Types:**
+
+   **A. Flowcharts and Graph Diagrams** - Use `classDef` and `class`:
+
+   ````markdown
+   ```mermaid
+   graph TD
+       A[Unchanged Component] --> B[Updated Component]
+       B --> C[New Component]
+       B --> D[Unchanged Component]
+
+       %% Highlight ONLY updated/new elements
+       classDef updated fill:#d4edda,stroke:#28a745,stroke-width:3px
+       classDef new fill:#d1ecf1,stroke:#17a2b8,stroke-width:3px
+
+       class B updated
+       class C new
+   ```
+   ````
+
+   **B. Sequence Diagrams** - Use `rect` and `Note`:
+
+   **IMPORTANT**: Sequence diagrams do NOT support `classDef` or `class` directives. Use `rect rgb(...)` and `Note` instead:
+
+   ````markdown
+   ```mermaid
+   sequenceDiagram
+       participant Client
+       participant API
+       participant Service
+       participant Database
+
+       Client->>API: Login Request
+
+       rect rgb(212, 237, 218)
+       Note over API,Service: ⭐ NEW: Password Policy Check
+       API->>Service: checkPasswordPolicy()
+       Service->>Database: Get password history
+       Database-->>Service: Password history
+
+       alt Policy Passed
+           Service-->>API: OK
+       else Policy Failed
+           Service-->>API: Violation
+           API-->>Client: Password Change Required
+       end
+       end
+
+       API-->>Client: Response
+   ```
+   ````
+
+   **Key Points for Sequence Diagrams:**
+   - Use `rect rgb(212, 237, 218)` for green background (matches highlight color)
+   - Add `Note over <participants>: ⭐ NEW: Description` to mark new sections
+   - Close with `end` after the highlighted section
+   - DO NOT use `classDef` - it will cause parse errors
+
+   **Example - Creating New Diagram for New Functionality:**
+
+   ````markdown
+   <div style="background-color: #d4edda; padding: 10px; border-radius: 5px;">
+
+   ### New Feature Flow Diagram *(New Section)*
+
+   The following diagram illustrates the complete flow of the new password policy enforcement feature:
+
+   ```mermaid
+   sequenceDiagram
+       participant User
+       participant API
+       participant PolicyService
+       participant Database
+
+       User->>API: Login Request
+       API->>PolicyService: Check Password Policy
+       PolicyService->>Database: Get Password History
+       Database-->>PolicyService: Password History
+
+       alt Password Expired
+           PolicyService-->>API: Policy Violation
+           API-->>User: Redirect to Password Change
+       else Password Valid
+           PolicyService-->>API: Policy OK
+           API-->>User: Login Success
+       end
+
+       %% All elements are new, so all styled as new
+       classDef new fill:#d1ecf1,stroke:#17a2b8,stroke-width:3px
+       class User,API,PolicyService,Database new
+   ```
+
+   </div>
+   ````
+
+   **Diagram Creation Guidelines:**
+   - Title the diagram clearly describing what it represents
+   - Include a brief description before the diagram explaining its purpose
+   - Use consistent naming conventions across all diagrams
+   - Keep diagrams focused on a single concept or flow
+   - Use appropriate diagram types for the content (sequence for flows, graph for architecture)
+   - Add comments in Mermaid syntax to explain complex sections
+   - Ensure all new diagrams are highlighted (entire diagram in green section) in draft versions
+
+4. **Review Process**: Draft files remain in the docs folder for review before approval
+
+5. **Approval Process**: When user requests to approve documentation updates:
+
+   **CRITICAL: Manual Cleanup Only - Do NOT use automated scripts**
+
+   The cleanup process MUST be done manually using the Edit tool. Automated scripts (sed, awk, python) often break Mermaid diagram syntax by:
+   - Removing necessary `end` statements from `alt` blocks in sequence diagrams
+   - Breaking diagram structure by incorrect pattern matching
+   - Corrupting multi-line diagram syntax
+
+   **Manual Cleanup Process:**
+
+   **Step 1: Read the Draft File**
+   - Use the Read tool to carefully review the entire draft file
+   - Identify all sections with highlighting
+   - Note the locations of all Mermaid diagrams
+
+   **Step 2: Remove Text Content Highlighting (Use Edit tool)**
+
+   For each highlighted text section:
+
+   ```markdown
+   # BEFORE:
+
+   <div style="background-color: #d4edda; padding: 10px; border-radius: 5px;">
+
+   This is new or updated content.
+
+   </div>
+
+   # AFTER (using Edit tool):
+
+   This is new or updated content.
+   ```
+
+   - Remove ONLY the `<div>` opening tag line
+   - Remove ONLY the `</div>` closing tag line
+   - Keep ALL content between the tags intact
+   - Remove any `*(New)*` or `*(New Section)*` markers
+
+   **Step 3: Clean Mermaid Diagrams Carefully (Use Edit tool)**
+
+   **A. For Flowcharts/Graph Diagrams:**
+
+   ```markdown
+   # BEFORE:
+
+   graph TD
+   A --> B
+   B --> C
+
+       classDef new fill:#d1ecf1,stroke:#17a2b8,stroke-width:3px
+       class B,C new
+
+   # AFTER:
+
+   graph TD
+   A --> B
+   B --> C
+   ```
+
+   Remove ONLY:
+   - Lines containing `classDef new fill:#d1ecf1...`
+   - Lines containing `class ... new`
+
+   **B. For Sequence Diagrams - EXTRA CAUTION REQUIRED:**
+
+   ```markdown
+   # BEFORE:
+   sequenceDiagram
+       Client->>API: Request
+
+       rect rgb(212, 237, 218)
+       Note over API,Service: ⭐ NEW: Feature
+       API->>Service: Call
+       Service->>Database: Query
+
+       alt Success
+           Database-->>Service: Data
+           Service-->>API: Result
+       end
+       end
+
+       API-->>Client: Response
+
+   # AFTER:
+   sequenceDiagram
+       Client->>API: Request
+       API->>Service: Call
+       Service->>Database: Query
+
+       alt Success
+           Database-->>Service: Data
+           Service-->>API: Result
+       end
+
+       API-->>Client: Response
+   ```
+
+   **CRITICAL - Only remove:**
+   - The line containing `rect rgb(212, 237, 218)`
+   - The line containing `Note over ...: ⭐ NEW:`
+   - The FIRST `end` statement after the highlighted section closes (this closes the `rect`)
+
+   **DO NOT remove:**
+   - `end` statements that close `alt`, `opt`, `loop`, `par`, or other control structures
+   - Any diagram flow lines (arrows like `->`, `-->>`, etc.)
+   - Participant definitions or other diagram content
+
+   **Step 4: Update Document Metadata (Use Edit tool)**
+   - Change `**Status:** Draft` to `**Status:** Approved`
+   - Remove the entire "Changes:" section (from `**Changes:**` to the next `---`)
+   - Verify the version number is updated
+
+   **Step 5: Validate Each Diagram After Editing**
+   After editing EACH Mermaid diagram:
+   - Check that all `alt` blocks have matching `end` statements
+   - Verify that all `opt`, `loop`, `par` blocks have matching `end` statements
+   - Ensure closing backticks (\`\`\`) are on their own line
+   - Count opening and closing blocks to ensure they match
+
+   **Step 6: Replace Original File**
+   - Use Write tool to save the cleaned content to the original filename
+   - Delete the `.draft.md` file using Bash: `rm docs/file.draft.md`
+
+   **Manual Cleanup Checklist:**
+   - [ ] Read entire draft file first
+   - [ ] Remove all `<div style="background-color: #d4edda...">` lines (opening tags only)
+   - [ ] Remove all `</div>` lines (closing tags only)
+   - [ ] Remove all `*(New)*` and `*(New Section)*` text markers
+   - [ ] Remove all `classDef new ...` lines from flowchart/graph diagrams
+   - [ ] Remove all `class ... new` lines from flowchart/graph diagrams
+   - [ ] Remove `rect rgb(212, 237, 218)` lines from sequence diagrams
+   - [ ] Remove `Note over ...: ⭐ NEW:` lines from sequence diagrams
+   - [ ] Remove ONLY the `end` that closes each `rect` block (not `alt`, `opt`, etc.)
+   - [ ] Validate each diagram has proper syntax
+   - [ ] Update document status to "Approved"
+   - [ ] Remove "Changes:" section from document metadata
+   - [ ] Verify all Mermaid diagrams render correctly
+   - [ ] Replace original file with cleaned version
+   - [ ] Delete the `.draft.md` file
+
+### Example Workflow
+
+```bash
+# Creating a draft update
+docs/api-guide.md → docs/api-guide.draft.md (with green highlights)
+
+# After approval
+docs/api-guide.draft.md → docs/api-guide.md (clean version)
+# Delete docs/api-guide.draft.md
+```
+
+### Diagram Checklist for New Features
+
+When implementing any new feature, ensure documentation includes:
+
+- [ ] Updated architecture diagram showing new components/services
+- [ ] Sequence diagram showing the complete interaction flow
+- [ ] Updated or new API endpoint diagrams if REST APIs are involved
+- [ ] Database schema diagram if new entities or relationships are added
+- [ ] State diagram if the feature involves state transitions
+- [ ] Flow diagram for complex business logic or decision trees
+- [ ] All diagrams validated for correct Mermaid syntax
+- [ ] All new/modified diagram elements properly highlighted in draft version
+
+---
+
+## Template Usage Instructions
+
+**To use this template for a new project:**
+
+1. Copy this file to your project root as `AGENTS.md` or `.github/copilot-instructions.md`
+2. Search for all `[bracketed placeholders]` and replace with project-specific information
+3. Remove sections that don't apply to your project (e.g., API Versioning if not applicable)
+4. Add project-specific sections as needed
+5. Keep content concise and actionable - link to example files when possible
+6. Delete this "Template Usage Instructions" section when complete
+
+**Sections to customize:**
+- [ ] Project Overview - describe your project
+- [ ] Build & Run Commands - add your actual commands
+- [ ] Architecture - document your project structure
+- [ ] Technology Stack - list your dependencies and versions
+- [ ] Configuration - document your config files
+- [ ] Testing Strategy - describe your testing approach
+- [ ] Security - document auth and security patterns
+- [ ] Common Development Workflows - add project-specific workflows
+- [ ] Update file paths and package names throughout
+- [ ] Remove or add sections as needed
